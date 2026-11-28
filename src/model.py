@@ -81,6 +81,9 @@ class Transformer(nn.Module):
         self.pos_emb = nn.Embedding(cfg.seq_len, cfg.d_model)
         self.blocks = nn.ModuleList([Block(cfg) for _ in range(cfg.n_layers)])
         self.unembed = nn.Linear(cfg.d_model, cfg.p, bias=False)
+        d = cfg.d_model
+        nn.init.normal_(self.tok_emb.weight, std=d ** -0.5)
+        nn.init.normal_(self.pos_emb.weight, std=d ** -0.5)
 
     def forward(self, tokens):
         B, T = tokens.shape
