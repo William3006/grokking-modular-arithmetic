@@ -37,7 +37,7 @@ def save_csv(rows, path):
 def load_csv(path):
     with open(path, newline="") as f:
         r = csv.reader(f)
-        next(r)  # skip header
+        next(r)
         return [tuple(map(int, row)) for row in r]
 
 # %%
@@ -53,9 +53,9 @@ def split(rows, train_frac=0.3, seed=0):
 # %%
 def to_tensors(rows, p=113):
     a, b, c = (torch.tensor(col) for col in zip(*rows))
-    eq = torch.full_like(a, p)           # "=" token has id p
-    x = torch.stack([a, b, eq], dim=1)   # [N, 3]
-    return x, c                          # c is the label, [N]
+    eq = torch.full_like(a, p)
+    x = torch.stack([a, b, eq], dim=1)
+    return x, c
 
 # %%
 def make_dataset(p=113, train_frac=0.3, seed=0, check=True):

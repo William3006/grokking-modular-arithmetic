@@ -3,7 +3,7 @@ from src.data import make_dataset, validate
 
 
 def test_make_dataset_passes_checks():
-    make_dataset(113, 0.3, 0)  # check=True raises if anything is wrong
+    make_dataset(113, 0.3, 0)
 
 
 def test_split_sizes():
@@ -22,6 +22,6 @@ def test_validate_catches_bad_label():
     train, val = make_dataset(113, 0.3, 0, check=False)
     xt, yt = train
     yt = yt.clone()
-    yt[0] = (yt[0] + 1) % 113          # corrupt one label
+    yt[0] = (yt[0] + 1) % 113
     with pytest.raises(ValueError):
         validate((xt, yt), val, 113)

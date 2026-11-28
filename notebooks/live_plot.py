@@ -5,7 +5,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1] 
-run = "run0"
+run = "seed0"
 log_path = ROOT / "results" / run / "log.json"
 print("reading:", log_path, "| exists:", log_path.exists())
 
