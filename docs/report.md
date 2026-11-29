@@ -41,7 +41,7 @@ The functions `χ_k(a) = e^{2πika/p}` are the *characters* of the cyclic group 
 
 $$\hat f(k) = \sum_{a=0}^{p-1} f(a)\, e^{-2\pi i k a / p}.$$
 
-Because the task is addition in `Z_p`, this is the basis in which the structure of the problem is simplest, which is why a sparse spectrum is a natural thing to look for. For real-valued `f`, `\hat f(p-k)` is the complex conjugate of `\hat f(k)`, so frequencies `k` and `p - k` carry equal energy and I merge them in all plots and tables below.
+Because the task is addition in `Z_p`, this is the basis in which the structure of the problem is simplest, which is why a sparse spectrum is a natural thing to look for. For real-valued `f`, $\hat f(p-k)$ is the complex conjugate of $\hat f(k)$, so frequencies `k` and `p - k` carry equal energy and I merge them in all plots and tables below.
 
 ### 2.3 Energy per frequency (Parseval)
 
@@ -49,13 +49,13 @@ The DFT preserves total energy:
 
 $$\sum_{a} |f(a)|^2 = \frac{1}{p} \sum_{k} |\hat f(k)|^2 .$$
 
-For the token embedding matrix `W ∈ R^{p×d}` I define the power at frequency `k` as the sum over the `d` columns of `|\hat W_{·j}(k)|²`, normalized to sum to 1 over all `k`. By Parseval this is the fraction of the embedding's total energy at that frequency, which makes "top-5 frequencies hold 90% of the energy" a meaningful statement.
+For the token embedding matrix $W ∈ R^{p×d}$ I define the power at frequency `k` as the sum over the `d` columns of $|\hat W_{·j}(k)|²$, normalized to sum to 1 over all `k`. By Parseval this is the fraction of the embedding's total energy at that frequency, which makes "top-5 frequencies hold 90% of the energy" a meaningful statement.
 
 ### 2.4 The uncertainty principle on `Z_p`
 
 For prime `p`, a nonzero function `f` on `Z_p` satisfies (Tao, 2005)
 
-$$|\operatorname{supp} f| + |\operatorname{supp} \hat f| \ge p + 1.$$
+$$|\text{supp} f| + |\text{supp} \hat f| \ge p + 1.$$
 
 So a function supported on a handful of frequencies must be nonzero at almost every position. This matches the picture in section 4.6, where each number's embedding is spread across the whole table while the spectrum is sparse. The theorem concerns exact supports, and the trained spectra are only approximately sparse, so I use it as intuition, not as a statement about the trained weights. Primality matters: for composite `n` the bound fails.
 
